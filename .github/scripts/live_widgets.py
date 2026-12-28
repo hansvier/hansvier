@@ -250,15 +250,82 @@ def apod():
         f.write(new)
 
 
+# ---------------- NASA EPIC: whole Earth from DSCOVR ----------------
+def epic():
+    items = get_json("https://epic.gsfc.nasa.gov/api/natural")
+    if not items:
+        raise RuntimeError("EPIC returned no images today")
+    it = items[len(items) // 2]  # a frame from the middle of the day
+    stamp = dt.datetime.strptime(it["date"], "%Y-%m-%d %H:%M:%S")
+    url = f"https://epic.gsfc.nasa.gov/archive/natural/{stamp:%Y/%m/%d}/jpg/{it['image']}.jpg"
+    from PIL import Image
+    im = Image.open(io.BytesIO(get_bytes(url))).convert("RGB")
+    side = 300
+    m = int(min(im.size) * 0.06)  # trim some of the empty space around the disc
+    im = im.crop((m, m, im.width - m, im.height - m)).resize((side, side))
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=80, optimize=True)
+    b64 = __import__("base64").b64encode(buf.getvalue()).decode()
+    when = stamp.replace(tzinfo=dt.timezone.utc).astimezone(WIB).strftime("%d %b %Y · %H.%M WIB")
+    body = (f'<clipPath id="e"><rect x="20" y="62" width="124" height="124" rx="8"/></clipPath>'
+            f'<image href="data:image/jpeg;base64,{b64}" x="20" y="62" width="124" height="124" clip-path="url(#e)"/>'
+            f'<text x="166" y="88" font-family="{SANS}" font-size="15" font-weight="600" fill="{TEXT}">Earth, seen from L1</text>'
+            f'<text x="166" y="110" font-family="{MONO}" font-size="12" fill="{MUTED}">DSCOVR · 1.5 million km away</text>'
+            f'<text x="166" y="140" font-family="{SANS}" font-size="12" font-style="italic" fill="#8ea3b4">somewhere down there: Batam</text>'
+            f'<text x="166" y="180" font-family="{MONO}" font-size="11" fill="{MUTED}">{esc(when)} · NASA EPIC</text>')
+    write("epic.svg", card("earth-from-l1", "auto · daily", body))
+
+
+# ---------------- Moon phase over Batam (computed, no server) ----------------
+SYNODIC = 29.530588853
+NEW_MOON = dt.datetime(2000, 1, 6, 18, 14, tzinfo=dt.timezone.utc)
+PHASES = ["new moon", "waxing crescent", "first quarter", "waxing gibbous",
+          "full moon", "waning gibbous", "last quarter", "waning crescent"]
+
+
+def moon_shape(age, cx, cy, r):
+    """Path of the lit part of the moon for a given age in days."""
+    import math
+    f = age / SYNODIC
+    k = math.cos(2 * math.pi * f)  # 1 = new, -1 = full
+    rx = abs(k) * r
+    waxing = f < 0.5
+    outer = 1 if waxing else 0  # lit limb on the right while waxing
+    sweep_term = (0 if k > 0 else 1) if waxing else (1 if k > 0 else 0)
+    top, bot = f"{cx} {cy - r}", f"{cx} {cy + r}"
+    return f"M {top} A {r} {r} 0 0 {outer} {bot} A {rx:.2f} {r} 0 0 {sweep_term} {top} Z"
+
+
+def moon(now=None):
+    import math
+    now = now or dt.datetime.now(dt.timezone.utc)
+    age = ((now - NEW_MOON).total_seconds() / 86400) % SYNODIC
+    lit = (1 - math.cos(2 * math.pi * age / SYNODIC)) / 2
+    name = PHASES[int((age / SYNODIC) * 8 + 0.5) % 8]
+    to_full = (SYNODIC / 2 - age) % SYNODIC
+    to_new = (SYNODIC - age) % SYNODIC
+    nxt, days = ("full moon", to_full) if to_full < to_new else ("new moon", to_new)
+    when = (now + dt.timedelta(days=days)).astimezone(WIB).strftime("%d %b")
+    cx, cy, r = 82, 124, 52
+    body = (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#1a2d3d"/>'
+            f'<path d="{moon_shape(age, cx, cy, r)}" fill="#e9e4d4"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#2a4157"/>'
+            f'<text x="166" y="88" font-family="{SANS}" font-size="15" font-weight="600" fill="{TEXT}">{esc(name.capitalize())}</text>'
+            f'<text x="166" y="110" font-family="{MONO}" font-size="12" fill="{MUTED}">{lit*100:.0f}% lit · day {age:.0f} of 29.5</text>'
+            f'<text x="166" y="140" font-family="{SANS}" font-size="12" font-style="italic" fill="#8ea3b4">next {nxt}: {esc(when)}</text>'
+            f'<text x="166" y="180" font-family="{MONO}" font-size="11" fill="{MUTED}">over Batam · computed, no server</text>')
+    write("moon.svg", card("moon-over-batam", "auto · daily", body))
+
+
 if __name__ == "__main__":
     os.makedirs(LIVE, exist_ok=True)
     failed = []
-    for job in (stats, weather, apod):
+    for job in (stats, weather, apod, epic, moon):
         try:
             job()
             print(job.__name__, "ok")
         except Exception as e:
             failed.append(job.__name__)
             print(job.__name__, "failed:", e, file=sys.stderr)
-    if len(failed) == 3:
+    if len(failed) == 5:
         sys.exit(1)

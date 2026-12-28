@@ -47,6 +47,11 @@
   <img src="assets/live/weather.svg" width="49%" alt="Current weather in Batam"/>
 </p>
 
+<p>
+  <img src="assets/live/epic.svg" width="49%" alt="Today's photo of the whole Earth from NASA's EPIC camera on the DSCOVR satellite"/>
+  <img src="assets/live/moon.svg" width="49%" alt="Tonight's moon phase over Batam"/>
+</p>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hansvier/hansvier/output/snake-dark.svg"/>
   <img src="https://raw.githubusercontent.com/hansvier/hansvier/output/snake-light.svg" width="100%" alt="A snake eating my GitHub contribution graph"/>
