@@ -132,13 +132,11 @@ def weather():
     cond = WMO.get(code, "mixed weather")
     icon = SUN if code <= 1 else STORM if code >= 95 else RAIN if code >= 51 else CLOUD
     hum = round(c["relative_humidity_2m"])
-    quip = "humid as always" if hum >= 75 else "dry day, rare one"
     stamp = dt.datetime.now(WIB).strftime("%d %b %Y · %H.%M WIB")
     body = (f'<g transform="translate(20 70) scale(2)" fill="none" stroke="{AMBER}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{icon}"/></g>'
             f'<text x="84" y="102" font-family="{SANS}" font-size="34" font-weight="700" fill="{TEXT}">{round(c["temperature_2m"])}°C</text>'
             f'<text x="190" y="88" font-family="{MONO}" font-size="12" fill="{TEXT}">{esc(cond)}</text>'
             f'<text x="190" y="108" font-family="{MONO}" font-size="12" fill="{MUTED}">humidity {hum}% · wind {round(c["wind_speed_10m"])} km/h</text>'
-            f'<text x="20" y="152" font-family="{SANS}" font-size="12" font-style="italic" fill="#8ea3b4">server room says: {quip}</text>'
             f'<text x="20" y="180" font-family="{MONO}" font-size="11" fill="{MUTED}">{esc(stamp)} · open-meteo.com</text>')
     write("weather.svg", card("batam-weather", "auto · daily", body))
 
@@ -276,7 +274,6 @@ def epic():
             f'<image href="data:image/jpeg;base64,{b64}" x="20" y="62" width="124" height="124" clip-path="url(#e)"/>'
             f'<text x="166" y="88" font-family="{SANS}" font-size="15" font-weight="600" fill="{TEXT}">Earth, seen from L1</text>'
             f'<text x="166" y="110" font-family="{MONO}" font-size="12" fill="{MUTED}">DSCOVR · 1.5 million km away</text>'
-            f'<text x="166" y="140" font-family="{SANS}" font-size="12" font-style="italic" fill="#8ea3b4">somewhere down there: Batam</text>'
             f'<text x="166" y="180" font-family="{MONO}" font-size="11" fill="{MUTED}">{esc(when)} · NASA EPIC</text>')
     write("epic.svg", card("earth-from-l1", "auto · daily", body))
 

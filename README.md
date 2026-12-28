@@ -1,32 +1,32 @@
 <!-- Hansvier Lintjewas · GitHub profile · homelab dashboard theme -->
 <p align="center">
-  <img src="assets/dashboard/banner-orbit.svg" width="100%" alt="Chapter 01, launch. Hansvier Lintjewas, IT Infrastructure, Batam, Indonesia. A night sky with drifting stars, a small planet named reiv-lab and a satellite in orbit."/>
+  <img src="assets/dashboard/banner-orbit.svg" width="100%" alt="Hansvier Lintjewas, IT Infrastructure, Batam, Indonesia. Night sky banner with a small planet named reiv-lab and a satellite in orbit."/>
 </p>
 
 <p align="center">
-  <a href="#whoami"><code>02 who</code></a> &nbsp;
-  <a href="#builds"><code>03 builds</code></a> &nbsp;
-  <a href="#nodes"><code>04 lab</code></a> &nbsp;
-  <a href="#live"><code>05 live</code></a> &nbsp;
-  <a href="#stack"><code>06 toolkit</code></a> &nbsp;
-  <a href="#field-work"><code>07 field</code></a> &nbsp;
-  <a href="#learning"><code>08 next</code></a>
+  <a href="#whoami"><code>02 about</code></a> &nbsp;
+  <a href="#builds"><code>03 projects</code></a> &nbsp;
+  <a href="#nodes"><code>04 homelab</code></a> &nbsp;
+  <a href="#live"><code>05 live data</code></a> &nbsp;
+  <a href="#stack"><code>06 tools</code></a> &nbsp;
+  <a href="#field-work"><code>07 field work</code></a> &nbsp;
+  <a href="#learning"><code>08 learning</code></a>
 </p>
 
 <a id="whoami"></a>
-<img src="assets/dashboard/chapter-02.svg" width="100%" alt="Chapter 02: Who I am"/>
+<img src="assets/dashboard/chapter-02.svg" width="100%" alt="About"/>
 
-<img src="assets/dashboard/terminal.svg" width="100%" alt="Terminal: Hansvier Lintjewas, IT Infrastructure in Batam, Indonesia. I work across networking, servers, CCTV and access control, and I build small internal tools when the job needs one."/>
+<img src="assets/dashboard/terminal.svg" width="100%" alt="Terminal: Hansvier Lintjewas, IT Infrastructure in Batam, Indonesia. I work on networks, Linux servers, IP CCTV and access control, and I build small internal tools when a job needs one. My homelab is a Proxmox server where I test VMs, backups and self-hosted services."/>
 
 <a id="builds"></a>
-<img src="assets/dashboard/chapter-03.svg" width="100%" alt="Chapter 03: Mission log"/>
+<img src="assets/dashboard/chapter-03.svg" width="100%" alt="Projects"/>
 
 <img src="assets/dashboard/builds.svg" width="100%" alt="My own projects. reiv-backup: backs up a whole Android phone to the homelab over SSH. reiv-dap: Android music player with bit-perfect USB DAC output. reiv-scan: finds lab network devices through WireGuard. reiv-disk: USB flash drive formatter. reiv-lab: the Proxmox homelab behind all of this."/>
 
 <sub>Made by justreiv. Repositories are on their way.</sub>
 
 <a id="nodes"></a>
-<img src="assets/dashboard/chapter-04.svg" width="100%" alt="Chapter 04: Ground station, the lab with made-up addresses"/>
+<img src="assets/dashboard/chapter-04.svg" width="100%" alt="Homelab, nodes and services with made-up addresses"/>
 
 <img src="assets/dashboard/nodes.svg" width="100%" alt="Six fictional homelab nodes with made-up IP addresses: gw-batam, pve-kopisusu, nas-gudang, pbx-halo, cctv-mata and ai-ngopi."/>
 
@@ -35,7 +35,7 @@
 <img src="assets/dashboard/services.svg" width="100%" alt="Services on the fictional lab: Proxmox VE, Tailscale mesh, Asterisk PBX, MQTT broker, music server, and a local AI that is still brewing."/>
 
 <a id="live"></a>
-<img src="assets/dashboard/chapter-05.svg" width="100%" alt="Chapter 05: Live telemetry, refreshed every morning at 08.00 WIB"/>
+<img src="assets/dashboard/chapter-05.svg" width="100%" alt="Live data, refreshed every morning at 08.00 WIB"/>
 
 <a href="https://science.nasa.gov/apod/"><img src="https://raw.githubusercontent.com/hansvier/hansvier/live/apod.jpg" width="100%" alt="Today's NASA Astronomy Picture of the Day"/></a>
 <img src="https://raw.githubusercontent.com/hansvier/hansvier/live/apod-caption.svg" width="100%" alt="Title and image credit of today's NASA picture"/>
@@ -56,7 +56,7 @@
 </picture>
 
 <a id="stack"></a>
-<img src="assets/dashboard/chapter-06.svg" width="100%" alt="Chapter 06: Toolkit"/>
+<img src="assets/dashboard/chapter-06.svg" width="100%" alt="Tools"/>
 
 **Network**<br/>
 <img src="https://img.shields.io/badge/Cisco-132433?style=flat-square&logo=cisco&logoColor=68D6D2" alt="Cisco"/>
@@ -95,18 +95,12 @@
 <img src="https://img.shields.io/badge/Asterisk-132433?style=flat-square&logo=asterisk&logoColor=E9A354" alt="Asterisk"/>
 
 <a id="field-work"></a>
-<img src="assets/dashboard/chapter-07.svg" width="100%" alt="Chapter 07: Field missions"/>
+<img src="assets/dashboard/chapter-07.svg" width="100%" alt="Field work"/>
 
 <img src="assets/dashboard/field-work.svg" width="100%" alt="Field work and labs: Cisco IP phone lab, MokoSmart IoT monitoring, Pacific IT Hub, CCTV and access control."/>
 
 <a id="learning"></a>
-<img src="assets/dashboard/chapter-08.svg" width="100%" alt="Chapter 08: Next orbit, what I am learning now"/>
+<img src="assets/dashboard/chapter-08.svg" width="100%" alt="Learning, topics I am studying now"/>
 
-<img src="assets/dashboard/learning.svg" width="100%" alt="Learning queue: advanced routing and segmentation, Linux administration and automation, self-hosted services and observability, local AI with homelab infrastructure."/>
+<img src="assets/dashboard/learning.svg" width="100%" alt="Topics I am studying: advanced routing and segmentation, Linux administration and automation, self-hosted services and observability, local AI with homelab infrastructure."/>
 
----
-
-<p align="center">
-  <code>Build. Troubleshoot. Learn. Improve.</code><br/>
-  <sub>[ ok ] visitor connected · thanks for stopping by</sub>
-</p>
