@@ -167,12 +167,52 @@ def apod_from_page(url="https://apod.nasa.gov/apod/astropix.html"):
             "date": day, "copyright": "see the APOD page"}
 
 
+MONTHS = "january february march april may june july august september october november december".split()
+
+
+def strip_tags(t):
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t))).strip()
+
+
+def apod_from_science():
+    """Fallback: NASA's newer APOD home on science.nasa.gov."""
+    page = get_bytes("https://science.nasa.gov/apod/").decode("utf-8", "replace")
+    art = re.search(r"https://science\.nasa\.gov/image-article/apod-[a-z0-9-]+/", page)
+    img = re.search(r"https://assets\.science\.nasa\.gov/dynamicimage/assets/science/cds/apod/[^\"'\s?]+?\.(?:jpe?g|png|gif|webp)", page, re.I)
+    print("science.nasa.gov:", "article" if art else "no article", "|", "image" if img else "no image", file=sys.stderr)
+    if not img:
+        return {"media_type": "other"}
+    title, credit, day, link = "Astronomy Picture of the Day", "see the APOD page", "", "https://science.nasa.gov/apod/"
+    if art:
+        link = art.group(0)
+        m = re.search(r"apod-(\d{4})-([a-z]+)-(\d{1,2})-", link)
+        if m and m.group(2) in MONTHS:
+            day = f"{m.group(1)}-{MONTHS.index(m.group(2)) + 1:02d}-{int(m.group(3)):02d}"
+        try:
+            ap = get_bytes(link).decode("utf-8", "replace")
+            h1 = re.search(r"<h1[^>]*>(.*?)</h1>", ap, re.S | re.I)
+            if h1 and strip_tags(h1.group(1)):
+                title = strip_tags(h1.group(1))
+            cr = re.search(r"(?:Image\s+)?Credit[^<:]{0,40}:\s*(.*?)</(?:p|div|dd|li)>", ap, re.S | re.I)
+            if cr and strip_tags(cr.group(1)):
+                credit = strip_tags(cr.group(1))[:140]
+        except Exception as e:
+            print("science.nasa.gov article read failed:", e, file=sys.stderr)
+    print("science.nasa.gov picked:", title, "|", day, "|", credit, file=sys.stderr)
+    return {"media_type": "image", "url": img.group(0) + "?w=1600&fit=clip", "title": title,
+            "date": day, "copyright": credit, "link": link}
+
+
 def apod():
-    try:
-        d = apod_from_api()
-    except Exception as e:
-        print("APOD API unavailable, using the APOD page instead:", e, file=sys.stderr)
-        d = apod_from_page()
+    d = {}
+    for name, source in (("api.nasa.gov", apod_from_api), ("science.nasa.gov", apod_from_science), ("apod.nasa.gov", apod_from_page)):
+        try:
+            d = source()
+        except Exception as e:
+            print(f"APOD source {name} failed: {e}", file=sys.stderr)
+            continue
+        if d.get("url") if d.get("media_type") == "image" else d.get("thumbnail_url"):
+            break
     img_url = d.get("url") if d.get("media_type") == "image" else d.get("thumbnail_url")
     if not img_url:
         # Today's APOD is a video with no preview: show the most recent picture instead.
@@ -181,7 +221,8 @@ def apod():
             day = today - dt.timedelta(days=back)
             try:
                 older = apod_from_page(f"https://apod.nasa.gov/apod/ap{day:%y%m%d}.html")
-            except Exception:
+            except Exception as e:
+                print(f"APOD {day} page failed: {e}", file=sys.stderr)
                 continue
             if older.get("url"):
                 d, img_url = older, older["url"]
@@ -197,8 +238,8 @@ def apod():
     title = re.sub(r"[\[\]`*_|<>]", "", d.get("title", "Astronomy Picture of the Day")).strip()
     credit = re.sub(r"[\[\]`*_|<>]", "", (d.get("copyright") or "NASA").replace("\n", " ")).strip()
     day = d.get("date", "")
-    link = "https://apod.nasa.gov/apod/astropix.html"
-    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+    link = d.get("link") or "https://apod.nasa.gov/apod/astropix.html"
+    if not d.get("link") and re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
         link = f"https://apod.nasa.gov/apod/ap{day[2:4]}{day[5:7]}{day[8:10]}.html"
     video = " · today's APOD is a video, this is its preview" if d.get("media_type") != "image" else ""
     block = (f'<a href="{link}"><img src="assets/live/apod.jpg" width="100%" alt="{esc(title)}"/></a>\n'
