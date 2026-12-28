@@ -1,5 +1,8 @@
 """Refresh the live widgets on the profile README.
 
+Writes every widget into OUT_DIR. The workflow publishes that folder as the
+single commit of the `live` branch, so main never grows from daily updates.
+
 Runs in GitHub Actions once a day. Each widget is independent: if one source
 fails, the others still update and the old file for the failed one stays.
 """
@@ -15,8 +18,7 @@ import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-LIVE = os.path.join(ROOT, "assets", "live")
-README = os.path.join(ROOT, "README.md")
+LIVE = os.environ.get("OUT_DIR") or os.path.join(ROOT, "assets", "live")
 USER = os.environ.get("PROFILE_USER", "hansvier")
 WIB = dt.timezone(dt.timedelta(hours=7))
 
@@ -24,6 +26,7 @@ MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 PANEL, PANEL2, LINE = "#0f1d2b", "#132433", "#1f3546"
 TEAL, AMBER, ORANGE, BLUE = "#68D6D2", "#E9C56B", "#E9A354", "#9fb8ff"
+VIOLET = "#A99CFF"
 TEXT, MUTED = "#E8EEF3", "#93A8B8"
 
 
@@ -238,16 +241,18 @@ def apod():
     title = re.sub(r"[\[\]`*_|<>]", "", d.get("title", "Astronomy Picture of the Day")).strip()
     credit = re.sub(r"[\[\]`*_|<>]", "", (d.get("copyright") or "NASA").replace("\n", " ")).strip()
     day = d.get("date", "")
-    link = d.get("link") or "https://apod.nasa.gov/apod/astropix.html"
-    if not d.get("link") and re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
-        link = f"https://apod.nasa.gov/apod/ap{day[2:4]}{day[5:7]}{day[8:10]}.html"
     video = " · today's APOD is a video, this is its preview" if d.get("media_type") != "image" else ""
-    block = (f'<a href="{link}"><img src="assets/live/apod.jpg" width="100%" alt="{esc(title)}"/></a>\n'
-             f'<sub><b>{esc(title)}</b> · {esc(day)} · image credit: {esc(credit)}{video}</sub>')
-    text = open(README, encoding="utf-8").read()
-    new = re.sub(r"(<!-- APOD:START -->\n).*?(\n<!-- APOD:END -->)", lambda m: m.group(1) + block + m.group(2), text, flags=re.S)
-    with open(README, "w", encoding="utf-8") as f:
-        f.write(new)
+    t = title if len(title) <= 64 else title[:61].rstrip() + "..."
+    meta = f"{day} · image credit: {credit}{video}"
+    if len(meta) > 110:
+        meta = meta[:107].rstrip() + "..."
+    write("apod-caption.svg", f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="64" viewBox="0 0 880 64" role="img" aria-labelledby="t">
+<title id="t">{esc(title)}. {esc(meta)}</title>
+<rect x=".5" y=".5" width="879" height="63" rx="10" fill="{PANEL}" stroke="{LINE}"/>
+<text x="20" y="28" font-family="{SANS}" font-size="15" font-weight="600" fill="{TEXT}">{esc(t)}</text>
+<text x="20" y="49" font-family="{MONO}" font-size="11" fill="{MUTED}">{esc(meta)}</text>
+<text x="860" y="28" text-anchor="end" font-family="{MONO}" font-size="11" fill="{VIOLET}">NASA APOD</text>
+</svg>''')
 
 
 # ---------------- NASA EPIC: whole Earth from DSCOVR ----------------
