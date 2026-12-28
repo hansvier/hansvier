@@ -37,19 +37,17 @@
 <a id="live"></a>
 <img src="assets/dashboard/chapter-05.svg" width="100%" alt="Chapter 05: Live telemetry, refreshed every morning at 08.00 WIB"/>
 
-<!-- APOD:START -->
-<a href="https://science.nasa.gov/image-article/apod-2026-december-28-moon-corona-halo-and-arcs-over-manitoba/"><img src="assets/live/apod.jpg" width="100%" alt="Moon Corona, Halo, and Arcs over Manitoba"/></a>
-<sub><b>Moon Corona, Halo, and Arcs over Manitoba</b> · 2026-12-28 · image credit: Brent Mckean</sub>
-<!-- APOD:END -->
+<a href="https://science.nasa.gov/apod/"><img src="https://raw.githubusercontent.com/hansvier/hansvier/live/apod.jpg" width="100%" alt="Today's NASA Astronomy Picture of the Day"/></a>
+<img src="https://raw.githubusercontent.com/hansvier/hansvier/live/apod-caption.svg" width="100%" alt="Title and image credit of today's NASA picture"/>
 
 <p>
-  <img src="assets/live/stats.svg" width="49%" alt="GitHub stats: public repositories, commits this year and top languages"/>
-  <img src="assets/live/weather.svg" width="49%" alt="Current weather in Batam"/>
+  <img src="https://raw.githubusercontent.com/hansvier/hansvier/live/stats.svg" width="49%" alt="GitHub stats: public repositories, commits this year and top languages"/>
+  <img src="https://raw.githubusercontent.com/hansvier/hansvier/live/weather.svg" width="49%" alt="Current weather in Batam"/>
 </p>
 
 <p>
-  <img src="assets/live/epic.svg" width="49%" alt="Today's photo of the whole Earth from NASA's EPIC camera on the DSCOVR satellite"/>
-  <img src="assets/live/moon.svg" width="49%" alt="Tonight's moon phase over Batam"/>
+  <img src="https://raw.githubusercontent.com/hansvier/hansvier/live/epic.svg" width="49%" alt="Today's photo of the whole Earth from NASA's EPIC camera on the DSCOVR satellite"/>
+  <img src="https://raw.githubusercontent.com/hansvier/hansvier/live/moon.svg" width="49%" alt="Tonight's moon phase over Batam"/>
 </p>
 
 <picture>

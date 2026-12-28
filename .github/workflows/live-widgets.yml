@@ -25,21 +25,32 @@ jobs:
       - name: Install Pillow
         run: python -m pip install --quiet pillow
 
-      - name: Update NASA picture, stats and Batam weather
+      - name: Start from the last published widgets
+        run: |
+          mkdir -p out
+          if git ls-remote --exit-code --heads origin live > /dev/null; then
+            git fetch --quiet --depth 1 origin live
+            git archive FETCH_HEAD | tar -x -C out
+          fi
+
+      - name: Update NASA picture, Earth photo, moon, stats and Batam weather
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
           PROFILE_USER: ${{ github.repository_owner }}
+          OUT_DIR: out
         run: python .github/scripts/live_widgets.py
 
-      - name: Commit if anything changed
+      # The live branch always holds exactly one commit, so daily images
+      # never pile up in the repository history.
+      - name: Publish to the live branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          cd out
+          git init --quiet -b live
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/live README.md
-          if git diff --cached --quiet; then
-            echo "Nothing changed"
-          else
-            git commit -m "chore: refresh live widgets"
-            git push
-          fi
+          git add -A
+          git commit --quiet -m "chore: refresh live widgets"
+          git push --quiet --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" live
