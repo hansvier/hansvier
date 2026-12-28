@@ -195,7 +195,7 @@ def apod_from_science():
                 title = strip_tags(h1.group(1))
             cr = re.search(r"(?:Image\s+)?Credit[^<:]{0,40}:\s*(.*?)</(?:p|div|dd|li)>", ap, re.S | re.I)
             if cr and strip_tags(cr.group(1)):
-                credit = strip_tags(cr.group(1))[:140]
+                credit = re.split(r"\s+(?:Authors|A service of|Explanation|Tomorrow|Publications)\b", strip_tags(cr.group(1)))[0].strip(" ,;")[:80]
         except Exception as e:
             print("science.nasa.gov article read failed:", e, file=sys.stderr)
     print("science.nasa.gov picked:", title, "|", day, "|", credit, file=sys.stderr)
