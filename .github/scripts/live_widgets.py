@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -140,9 +141,38 @@ def weather():
 
 
 # ---------------- NASA APOD ----------------
-def apod():
+def apod_from_api():
     key = os.environ.get("NASA_API_KEY") or "DEMO_KEY"
-    d = get_json(f"https://api.nasa.gov/planetary/apod?api_key={key}&thumbs=true")
+    last = None
+    for attempt in range(3):
+        try:
+            return get_json(f"https://api.nasa.gov/planetary/apod?api_key={key}&thumbs=true")
+        except Exception as e:  # api.nasa.gov is often briefly unavailable
+            last = e
+            time.sleep(10 * (attempt + 1))
+    raise last
+
+
+def apod_from_page():
+    """Fallback: read today's APOD page on apod.nasa.gov when the API is down."""
+    page = get_bytes("https://apod.nasa.gov/apod/astropix.html").decode("utf-8", "replace")
+    m = re.search(r'<a href="(image/[^"]+\.(?:jpe?g|png|gif))"', page, re.I) or re.search(r'<img src="(image/[^"]+)"', page, re.I)
+    t = re.search(r"<center>\s*<b>(.*?)</b>", page, re.S | re.I)
+    d = re.search(r"(\d{4}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2})", page)
+    day = ""
+    if d:
+        day = dt.datetime.strptime(" ".join(d.groups()), "%Y %B %d").strftime("%Y-%m-%d")
+    return {"media_type": "image" if m else "other", "url": "https://apod.nasa.gov/apod/" + m.group(1) if m else None,
+            "title": re.sub(r"<[^>]+>", "", t.group(1)).strip() if t else "Astronomy Picture of the Day",
+            "date": day, "copyright": "see the APOD page"}
+
+
+def apod():
+    try:
+        d = apod_from_api()
+    except Exception as e:
+        print("APOD API unavailable, using the APOD page instead:", e, file=sys.stderr)
+        d = apod_from_page()
     img_url = d.get("url") if d.get("media_type") == "image" else d.get("thumbnail_url")
     if not img_url:
         print("APOD today has no image or thumbnail; keeping yesterday's", file=sys.stderr)
