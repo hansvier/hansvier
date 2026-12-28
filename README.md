@@ -38,7 +38,8 @@
 <img src="assets/dashboard/chapter-05.svg" width="100%" alt="Chapter 05: Live telemetry, refreshed every morning at 08.00 WIB"/>
 
 <!-- APOD:START -->
-<sub>NASA Astronomy Picture of the Day loads here after the first daily refresh.</sub>
+<a href="https://science.nasa.gov/image-article/apod-2026-december-28-moon-corona-halo-and-arcs-over-manitoba/"><img src="assets/live/apod.jpg" width="100%" alt="Moon Corona, Halo, and Arcs over Manitoba"/></a>
+<sub><b>Moon Corona, Halo, and Arcs over Manitoba</b> · 2026-12-28 · image credit: Brent Mckean Authors &amp; editors: Robert Nemiroff, Jerry Bonnell, Cecilia Chirenti, Keighley Rockcliffe A service of: ASD at NASA / GSFC , NAS</sub>
 <!-- APOD:END -->
 
 <p>
