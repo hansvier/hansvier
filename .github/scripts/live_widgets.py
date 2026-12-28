@@ -153,9 +153,9 @@ def apod_from_api():
     raise last
 
 
-def apod_from_page():
-    """Fallback: read today's APOD page on apod.nasa.gov when the API is down."""
-    page = get_bytes("https://apod.nasa.gov/apod/astropix.html").decode("utf-8", "replace")
+def apod_from_page(url="https://apod.nasa.gov/apod/astropix.html"):
+    """Fallback: read an APOD page on apod.nasa.gov when the API is down."""
+    page = get_bytes(url).decode("utf-8", "replace")
     m = re.search(r'<a href="(image/[^"]+\.(?:jpe?g|png|gif))"', page, re.I) or re.search(r'<img src="(image/[^"]+)"', page, re.I)
     t = re.search(r"<center>\s*<b>(.*?)</b>", page, re.S | re.I)
     d = re.search(r"(\d{4}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2})", page)
@@ -175,7 +175,19 @@ def apod():
         d = apod_from_page()
     img_url = d.get("url") if d.get("media_type") == "image" else d.get("thumbnail_url")
     if not img_url:
-        print("APOD today has no image or thumbnail; keeping yesterday's", file=sys.stderr)
+        # Today's APOD is a video with no preview: show the most recent picture instead.
+        today = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date()
+        for back in range(1, 8):
+            day = today - dt.timedelta(days=back)
+            try:
+                older = apod_from_page(f"https://apod.nasa.gov/apod/ap{day:%y%m%d}.html")
+            except Exception:
+                continue
+            if older.get("url"):
+                d, img_url = older, older["url"]
+                break
+    if not img_url:
+        print("No APOD picture found this week; keeping the current one", file=sys.stderr)
         return
     from PIL import Image
     im = Image.open(io.BytesIO(get_bytes(img_url))).convert("RGB")
