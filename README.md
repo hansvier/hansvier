@@ -1,265 +1,153 @@
-<!-- ======================= HEADER ======================= -->
-
+<!-- Hansvier Lintjewas · GitHub profile -->
 <p align="center">
-  <img src="img/hansvier-profile.png" width="100%" alt="Hansvier Banner"/>
-</p>
-
-<h1 align="center">Hansvier Lintjewas</h1>
-
-<h3 align="center">
-  IT Infrastructure | Network & System Engineering | Technology Enthusiast
-</h3>
-
-<p align="center">
-  <a href="https://github.com/USERNAME">
-    <img src="https://img.shields.io/badge/GitHub-Explore%20My%20Projects-181717?style=flat-square&logo=github" />
-  </a>
-  <img src="https://img.shields.io/badge/Linux-Enthusiast-FCC624?style=flat-square&logo=linux&logoColor=black" />
-  <img src="https://img.shields.io/badge/Networking-Infrastructure-blue?style=flat-square&logo=cisco&logoColor=white" />
-  <img src="https://img.shields.io/badge/Always-Learning-success?style=flat-square" />
+  <img src="assets/network-banner.gif" width="100%" alt="Hansvier Lintjewas — IT Infrastructure Professional. Animated conceptual network topology."/>
 </p>
 
 <p align="center">
-  <i>Building, troubleshooting, and understanding the systems behind technology.</i>
+  <img src="https://img.shields.io/badge/Network%20Infrastructure-132433?style=flat-square&logo=cisco&logoColor=68D6D2" alt="Network infrastructure"/>
+  <img src="https://img.shields.io/badge/Linux%20%26%20Systems-132433?style=flat-square&logo=linux&logoColor=E9C56B" alt="Linux and systems"/>
+  <img src="https://img.shields.io/badge/Virtualization-132433?style=flat-square&logo=proxmox&logoColor=E9A354" alt="Virtualization"/>
+</p>
+
+<p align="center">
+  <a href="#about-me">About</a> &nbsp;·&nbsp;
+  <a href="#technical-expertise">Expertise</a> &nbsp;·&nbsp;
+  <a href="#technology-stack">Tech Stack</a> &nbsp;·&nbsp;
+  <a href="#selected-projects">Projects</a> &nbsp;·&nbsp;
+  <a href="#the-homelab">Homelab</a>
 </p>
 
 ---
 
-## `whoami`
+## About me
 
-I'm an IT professional with an interest in **IT Infrastructure, Networking, System Administration, and Technology Development**.
+I'm **Hansvier Lintjewas**, an IT Infrastructure professional based in Batam, Indonesia. With a background in Informatics Engineering, my work brings together networking, server environments, physical security systems, and practical software development.
 
-My journey revolves around understanding how systems work behind the scenes — from network devices and servers to access control systems, CCTV infrastructure, Linux environments, and applications.
+I enjoy solving infrastructure problems in the field, building internal tools, and exploring self-hosted services in my homelab.
 
-I enjoy working hands-on, troubleshooting real-world problems, experimenting in my homelab, and turning technical concepts into practical solutions.
+## Technical expertise
 
-```bash
-Name        : Hansvier Lintjewas
-Role        : IT Infrastructure
-Focus       : Networking | Systems | Security | Automation
-Environment : Linux | Servers | Network Devices | Homelab
-Mindset     : Learn by building, understand by troubleshooting.
-```
+| Domain | Practical focus |
+| :--- | :--- |
+| **Network infrastructure** | LAN, TCP/IP, VLANs, switching, routing fundamentals, wireless connectivity, network troubleshooting and fiber optic infrastructure |
+| **Systems & servers** | Linux environments, server deployment, virtualization, maintenance, backup concepts and self-hosted services |
+| **Physical security** | IP CCTV, NVRs, access control, card readers, magnetic locks and network-connected security devices |
+| **IT operations** | Fault isolation, hardware troubleshooting, deployment, preventive maintenance and technical documentation |
+| **Development** | Internal web tools, database-backed applications, API integration, scripting and automation experiments |
 
----
+## Technology stack
 
-## 🛠️ Technical Focus
-
-### 🌐 Network & Infrastructure
+### Network & infrastructure
 
 <p>
-  <img src="https://img.shields.io/badge/Cisco-049FD9?style=flat-square&logo=cisco&logoColor=white"/>
-  <img src="https://img.shields.io/badge/MikroTik-293239?style=flat-square&logo=mikrotik&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Networking-00599C?style=flat-square"/>
-  <img src="https://img.shields.io/badge/VLAN-Engineering-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Fiber%20Optic-Operations-orange?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Cisco-132433?style=flat-square&logo=cisco&logoColor=52BDEB" alt="Cisco"/>
+  <img src="https://img.shields.io/badge/MikroTik-132433?style=flat-square&logo=mikrotik&logoColor=white" alt="MikroTik"/>
+  <img src="https://img.shields.io/badge/Ubiquiti-132433?style=flat-square&logo=ubiquiti&logoColor=6AAEFF" alt="Ubiquiti"/>
+  <img src="https://img.shields.io/badge/Aruba-132433?style=flat-square&logoColor=white" alt="Aruba"/>
+  <img src="https://img.shields.io/badge/TCP%2FIP-132433?style=flat-square" alt="TCP/IP"/>
+  <img src="https://img.shields.io/badge/VLAN-132433?style=flat-square" alt="VLAN"/>
 </p>
 
-- Network troubleshooting & connectivity analysis
-- LAN infrastructure & network device configuration
-- Cisco switches, access points & networking equipment
-- MikroTik network environments
-- Network segmentation & VLAN fundamentals
-- Fiber optic infrastructure fundamentals
-- IP addressing & network management
-
-### 🖥️ Systems & IT Infrastructure
+### Systems & virtualization
 
 <p>
-  <img src="https://img.shields.io/badge/Linux-Fedora%20%7C%20Debian%20%7C%20Ubuntu-FCC624?style=flat-square&logo=linux&logoColor=black"/>
-  <img src="https://img.shields.io/badge/Proxmox-Virtualization-E57000?style=flat-square&logo=proxmox&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Server-Administration-0078D4?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Linux-132433?style=flat-square&logo=linux&logoColor=FCC624" alt="Linux"/>
+  <img src="https://img.shields.io/badge/Debian-132433?style=flat-square&logo=debian&logoColor=FA4B77" alt="Debian"/>
+  <img src="https://img.shields.io/badge/Ubuntu-132433?style=flat-square&logo=ubuntu&logoColor=E95420" alt="Ubuntu"/>
+  <img src="https://img.shields.io/badge/Fedora-132433?style=flat-square&logo=fedora&logoColor=7AAAF2" alt="Fedora"/>
+  <img src="https://img.shields.io/badge/Proxmox%20VE-132433?style=flat-square&logo=proxmox&logoColor=F59A55" alt="Proxmox VE"/>
+  <img src="https://img.shields.io/badge/Tailscale-132433?style=flat-square&logo=tailscale&logoColor=white" alt="Tailscale"/>
 </p>
 
-- Linux system administration
-- Server deployment & management
-- Virtualization & virtual machines
-- Proxmox VE & homelab experimentation
-- System troubleshooting & maintenance
-- Backup concepts & infrastructure planning
-
-### 🔐 Physical Security & IoT Infrastructure
+### Programming & scripting
 
 <p>
-  <img src="https://img.shields.io/badge/CCTV-Video%20Surveillance-333333?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Access%20Control-System%20Integration-2C3E50?style=flat-square"/>
-  <img src="https://img.shields.io/badge/IoT-Integration-0A9396?style=flat-square"/>
+  <img src="https://img.shields.io/badge/PHP-132433?style=flat-square&logo=php&logoColor=A7A9E8" alt="PHP"/>
+  <img src="https://img.shields.io/badge/JavaScript-132433?style=flat-square&logo=javascript&logoColor=F7DF1E" alt="JavaScript"/>
+  <img src="https://img.shields.io/badge/Python-132433?style=flat-square&logo=python&logoColor=7EC0EE" alt="Python"/>
+  <img src="https://img.shields.io/badge/Bash-132433?style=flat-square&logo=gnubash&logoColor=A7D38C" alt="Bash"/>
+  <img src="https://img.shields.io/badge/SQL-132433?style=flat-square&logo=postgresql&logoColor=8DB9E0" alt="SQL"/>
 </p>
 
-- IP CCTV installation & troubleshooting
-- Camera networking & connectivity
-- Access control system deployment
-- HID & card reader systems
-- Magnetic door lock systems
-- Paxton access control environments
-- IoT device integration & experimentation
+| Language | What I use it for |
+| :--- | :--- |
+| PHP | Backend development and internal web-based IT tools |
+| JavaScript | Interactive interfaces and web application logic |
+| HTML & CSS | Responsive web interfaces and documentation |
+| SQL | Database queries and application data management |
+| Python | Data processing, research and scripting experiments |
+| Bash / Shell | Linux command-line workflows and system administration |
 
-### 💻 Development & Automation
+### Development tools & web technologies
 
 <p>
-  <img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white"/>
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black"/>
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white"/>
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white"/>
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white"/>
+  <img src="https://img.shields.io/badge/HTML5-132433?style=flat-square&logo=html5&logoColor=F47B55" alt="HTML5"/>
+  <img src="https://img.shields.io/badge/CSS3-132433?style=flat-square&logo=css&logoColor=69A9FF" alt="CSS"/>
+  <img src="https://img.shields.io/badge/MySQL-132433?style=flat-square&logo=mysql&logoColor=8DB9E0" alt="MySQL"/>
+  <img src="https://img.shields.io/badge/Git-132433?style=flat-square&logo=git&logoColor=F05032" alt="Git"/>
+  <img src="https://img.shields.io/badge/MQTT-132433?style=flat-square&logo=mqtt&logoColor=C49BEA" alt="MQTT"/>
+  <img src="https://img.shields.io/badge/Asterisk-132433?style=flat-square&logo=asterisk&logoColor=F59A55" alt="Asterisk"/>
 </p>
 
-- Web-based IT tools & internal applications
-- PHP & MySQL applications
-- API & IoT integration
-- Technical documentation
-- Infrastructure-related automation experiments
+### Physical security systems
 
----
-
-## 🚀 Featured Projects
-
-> Projects, laboratories, and technical explorations focused on infrastructure, systems, and practical technology.
-
-### 🏗️ Homelab & Virtualization
-
-**Proxmox | Linux | Virtual Machines | Networking**
-
-Exploring self-hosted infrastructure through virtualization and server environments.
-
-- Virtual machine deployment & management
-- Linux server environments
-- Network configuration & experimentation
-- Self-hosted service exploration
-- Infrastructure architecture experiments
-
----
-
-### ☎️ Cisco IP Phone & Asterisk Lab
-
-**Asterisk | Cisco IP Phones | SIP | TFTP | Linux**
-
-A hands-on VoIP laboratory connecting real Cisco IP phones to an Asterisk PBX server.
-
-- Asterisk PBX deployment
-- Cisco IP Phone configuration
-- SIP-based communication
-- TFTP provisioning
-- Phone registration & troubleshooting
-- VoIP infrastructure experimentation
-
----
-
-### 📡 MokoSmart IoT Monitoring
-
-**PHP | MQTT | IoT | BLE Beacon | MySQL**
-
-An IoT-based experimentation project involving Bluetooth beacon data and MQTT communication.
-
-- MQTT communication & broker integration
-- IoT device data exploration
-- Beacon telemetry
-- Web-based monitoring concepts
-- IoT data integration
-
----
-
-### 📷 CCTV & Access Control Infrastructure
-
-**IP CCTV | HID | Paxton | Networking | Physical Security**
-
-Practical experience working with network-connected surveillance and access control infrastructure.
-
-- CCTV installation & troubleshooting
-- Access control device integration
-- Card reader & door lock systems
-- Network connectivity troubleshooting
-- Infrastructure maintenance & inspection
-
----
-
-### 🧰 Pacific IT Hub
-
-**Infrastructure | Documentation | Self-Hosted Environment**
-
-An infrastructure-oriented environment exploring centralized IT tools, documentation, and remote accessibility.
-
-- Infrastructure planning
-- Self-hosted application concepts
-- Remote access architecture
-- Technical documentation
-- Infrastructure management experiments
-
----
-
-## 🧪 My Homelab Philosophy
-
-I believe the best way to understand infrastructure is to build it, break it, troubleshoot it, and rebuild it.
-
-My homelab is where I explore concepts that go beyond theory.
-
-```text
-                    ┌─────────────────────┐
-                    │     HOMELAB         │
-                    │   Infrastructure    │
-                    └──────────┬──────────┘
-                               │
-          ┌────────────────────┼────────────────────┐
-          │                    │                    │
-     NETWORKING             SYSTEMS                SERVICES
-          │                    │                    │
-   Cisco / MikroTik       Linux / Proxmox      Self-hosted
-   VLAN / Routing          Virtualization       Applications
-          │                    │                    │
-          └────────────────────┼────────────────────┘
-                               │
-                      EXPERIMENT & LEARN
-```
-
----
-
-## 📚 Currently Exploring
-
-- 🖥️ Advanced Linux System Administration
-- 🌐 Network Engineering & Infrastructure
-- 🔀 VLANs, Routing & Network Segmentation
-- 🏗️ Proxmox & Virtualization
-- 🔐 Network & System Security
-- ☁️ Self-hosted Infrastructure
-- 🤖 AI Integration with Local Infrastructure
-- 📡 IoT & MQTT Systems
-
----
-
-## 📊 GitHub Statistics
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=USERNAME&show_icons=true&theme=github_dark&hide_border=true" height="165"/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=USERNAME&layout=compact&theme=github_dark&hide_border=true" height="165"/>
+<p>
+  <img src="https://img.shields.io/badge/Paxton%20Net2-132433?style=flat-square" alt="Paxton Net2"/>
+  <img src="https://img.shields.io/badge/HID-132433?style=flat-square" alt="HID"/>
+  <img src="https://img.shields.io/badge/Hikvision-132433?style=flat-square&logo=hikvision&logoColor=F36E77" alt="Hikvision"/>
+  <img src="https://img.shields.io/badge/Vivotek-132433?style=flat-square" alt="Vivotek"/>
+  <img src="https://img.shields.io/badge/IP%20CCTV-132433?style=flat-square" alt="IP CCTV"/>
 </p>
 
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=USERNAME&theme=github-dark-blue&hide_border=true"/>
-</p>
+## Selected projects
+
+A collection of professional experience, personal projects and technical laboratories.
+
+| Project | Description | Technologies |
+| :--- | :--- | :--- |
+| **Homelab & Virtualization** | Self-hosted infrastructure for experimenting with virtual machines, Linux servers and network configuration. | Proxmox, Linux, Networking |
+| **Cisco IP Phone Lab** | VoIP laboratory connecting physical Cisco IP phones to an Asterisk PBX through SIP and TFTP. | Asterisk, Cisco, SIP, Linux |
+| **MokoSmart IoT Monitoring** | Exploration of BLE beacon telemetry, MQTT messaging and web-based monitoring. | PHP, MQTT, MySQL, BLE |
+| **Pacific IT Hub** | Internal IT workspace concept for documentation, tools and remote infrastructure access. | Proxmox, Debian, Tailscale |
+| **CCTV & Access Control** | Field experience with network-connected video surveillance and door access systems. | Paxton, HID, Hikvision, IP CCTV |
+| **IT Tools & Utilities** | Practical web-based tools for infrastructure inventory, documentation and daily IT operations. | PHP, JavaScript, MySQL |
+
+<!-- Add verified public repository links to project names when they are available. -->
+
+## The homelab
+
+A hands-on environment where I explore virtualization, networking, self-hosted services and infrastructure integration.
+
+| Layer | Focus |
+| :--- | :--- |
+| Network | Switching, routing, VLANs, remote connectivity |
+| Compute | Proxmox VE, virtual machines, Linux environments |
+| Services | Self-hosted applications, VoIP, MQTT and local AI experiments |
+| Operations | Documentation, monitoring, troubleshooting and backup concepts |
+
+## Currently learning
+
+- Advanced routing, network segmentation and infrastructure security
+- Linux system administration and infrastructure automation
+- Self-hosted services, remote access and observability
+- Local AI systems and integration with homelab infrastructure
+
+<!--
+OPTIONAL: GitHub activity cards.
+Uncomment this block to show the cards.
+
+## GitHub activity
+
+<div align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=hansvier&show_icons=true&theme=transparent&hide_border=true" height="160" alt="GitHub statistics"/>
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=hansvier&layout=compact&theme=transparent&hide_border=true" height="160" alt="Most-used languages in public repositories"/>
+</div>
+-->
 
 ---
 
-## 🎸 Beyond Technology
+<div align="center">
 
-- 🎶 Music, slow pop & guitar
-- 🎮 Casual gaming
-- 🧠 Constant learning
-- 🏗️ Building things from scratch
-- 🔍 Finding solutions to technical problems
+  <sub>Build reliable systems. Document what matters. Keep learning.</sub>
 
----
-
-## 💬 A Little Reminder
-
-> "Discipline, faith, and passion lead to great things."
-
-I may not know everything today, but I believe every system I build, every problem I troubleshoot, and every mistake I learn from brings me one step closer to becoming a better engineer.
-
-<p align="center">
-  <b>Build. Break. Fix. Learn. Repeat.</b>
-</p>
-
-<p align="center">
-  <i>Thanks for visiting my GitHub.</i>
-</p>
+</div>
