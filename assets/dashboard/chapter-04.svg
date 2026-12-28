@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="92" viewBox="0 0 880 92" role="img" aria-labelledby="t">
+<title id="t">Chapter 04: Ground station, the lab, with made-up addresses</title>
+<style>
+.n,.h,.s{animation:in .8s cubic-bezier(.2,.7,.2,1) backwards}.h{animation-delay:.12s}.s{animation-delay:.24s}
+.ln{stroke-dasharray:760;animation:draw 1.6s ease-out .3s backwards}
+.dot{animation:run 7s linear 2s infinite}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+@keyframes draw{from{stroke-dashoffset:760}}
+@keyframes run{0%{transform:translateX(0);opacity:0}5%{opacity:1}95%{opacity:1}100%{transform:translateX(527px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.n,.h,.s,.ln,.dot{animation:none}.dot{display:none}}
+</style>
+<rect x=".5" y=".5" width="879" height="91" rx="10" fill="#0b1622" stroke="#1f3546"/>
+<text class="n" x="24" y="58" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="40" font-weight="700" fill="#F08A6C">04</text>
+<text class="h" x="92" y="46" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#E8EEF3" stroke="#0b1622" stroke-width="0">Ground station</text>
+<text class="s" x="92" y="70" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#93A8B8">the lab, with made-up addresses</text>
+<path class="ln" d="M329 40.5H856" stroke="#F08A6C" stroke-opacity=".45" stroke-width="1"/>
+<circle class="dot" cx="329" cy="40.5" r="2.5" fill="#F08A6C"/>
+</svg>

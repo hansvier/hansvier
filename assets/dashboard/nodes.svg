@@ -5,9 +5,11 @@
 .pl{animation:pl 1.6s ease-in-out infinite}
 @keyframes br{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.78)}}
 @keyframes pl{50%{opacity:.3}}
-@media (prefers-reduced-motion:reduce){.br,.pl{animation:none}}
+.in{animation:in .7s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.br,.pl,.in{animation:none}}
 </style>
-<g transform="translate(0.5 0.5)">
+<g transform="translate(0.5 0.5)"><g class="in" style="animation-delay:0.15s">
 <rect width="279" height="195" rx="10" fill="#0f1d2b" stroke="#1f3546"/>
 <rect x="18" y="18" width="30" height="30" rx="7" fill="#132433" stroke="#1f3546"/>
 <g transform="translate(24 24) scale(.75)" fill="none" stroke="#68D6D2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h16v5H4z M7.5 16.5h.01 M11 16.5h.01 M7 14L5 8 M17 14l2-6"/></g>
@@ -19,7 +21,7 @@
 <text x="18" y="132" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">cpu</text><rect x="52" y="125" width="170" height="5" rx="2.5" fill="#1a2d3d"/><rect class="br" style="animation-duration:3.1s" x="52" y="125" width="20" height="5" rx="2.5" fill="#68D6D2"/><text x="262" y="132" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">12%</text><text x="18" y="150" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">ram</text><rect x="52" y="143" width="170" height="5" rx="2.5" fill="#1a2d3d"/><rect class="br" style="animation-duration:4.3s" x="52" y="143" width="53" height="5" rx="2.5" fill="#E9C56B"/><text x="262" y="150" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">31%</text>
 <path d="M18 160.5h243" stroke="#1f3546" stroke-dasharray="3 4"/>
 <text x="18" y="182" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-style="italic" fill="#8ea3b4">routes packets, not feelings</text>
-</g><g transform="translate(300.5 0.5)">
+</g></g><g transform="translate(300.5 0.5)"><g class="in" style="animation-delay:0.25s">
 <rect width="279" height="195" rx="10" fill="#0f1d2b" stroke="#1f3546"/>
 <rect x="18" y="18" width="30" height="30" rx="7" fill="#132433" stroke="#1f3546"/>
 <g transform="translate(24 24) scale(.75)" fill="none" stroke="#68D6D2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v6H4z M4 14h16v6H4z M8 7h.01 M8 17h.01"/></g>
@@ -31,7 +33,7 @@
 <text x="18" y="132" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">cpu</text><rect x="52" y="125" width="170" height="5" rx="2.5" fill="#1a2d3d"/><rect class="br" style="animation-duration:2.6s" x="52" y="125" width="80" height="5" rx="2.5" fill="#68D6D2"/><text x="262" y="132" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">47%</text><text x="18" y="150" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">ram</text><rect x="52" y="143" width="170" height="5" rx="2.5" fill="#1a2d3d"/><rect class="br" style="animation-duration:3.6s" x="52" y="143" width="116" height="5" rx="2.5" fill="#E9C56B"/><text x="262" y="150" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">68%</text>
 <path d="M18 160.5h243" stroke="#1f3546" stroke-dasharray="3 4"/>
 <text x="18" y="182" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-style="italic" fill="#8ea3b4">uptime 404 days, sleep not found</text>
-</g><g transform="translate(600.5 0.5)">
+</g></g><g transform="translate(600.5 0.5)"><g class="in" style="animation-delay:0.35s">
 <rect width="279" height="195" rx="10" fill="#0f1d2b" stroke="#1f3546"/>
 <rect x="18" y="18" width="30" height="30" rx="7" fill="#132433" stroke="#1f3546"/>
 <g transform="translate(24 24) scale(.75)" fill="none" stroke="#68D6D2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3z M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6 M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
@@ -43,7 +45,7 @@
 <text x="18" y="132" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">cpu</text><rect x="52" y="125" width="170" height="5" rx="2.5" fill="#1a2d3d"/><rect class="br" style="animation-duration:4.8s" x="52" y="125" width="15" height="5" rx="2.5" fill="#68D6D2"/><text x="262" y="132" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">9%</text><text x="18" y="150" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">ram</text><rect x="52" y="143" width="170" height="5" rx="2.5" fill="#1a2d3d"/><rect class="br" style="animation-duration:6.7s" x="52" y="143" width="37" height="5" rx="2.5" fill="#E9C56B"/><text x="262" y="150" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">22%</text>
 <path d="M18 160.5h243" stroke="#1f3546" stroke-dasharray="3 4"/>
 <text x="18" y="182" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-style="italic" fill="#8ea3b4">full of things I might need someday</text>
-</g><g transform="translate(0.5 216.5)">
+</g></g><g transform="translate(0.5 216.5)"><g class="in" style="animation-delay:0.45s">
 <rect width="279" height="195" rx="10" fill="#0f1d2b" stroke="#1f3546"/>
 <rect x="18" y="18" width="30" height="30" rx="7" fill="#132433" stroke="#1f3546"/>
 <g transform="translate(24 24) scale(.75)" fill="none" stroke="#68D6D2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></g>
@@ -55,7 +57,7 @@
 <text x="18" y="132" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">cpu</text><rect x="52" y="125" width="170" height="5" rx="2.5" fill="#1a2d3d"/><rect class="br" style="animation-duration:3.7s" x="52" y="125" width="10" height="5" rx="2.5" fill="#68D6D2"/><text x="262" y="132" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">6%</text><text x="18" y="150" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">ram</text><rect x="52" y="143" width="170" height="5" rx="2.5" fill="#1a2d3d"/><rect class="br" style="animation-duration:5.2s" x="52" y="143" width="31" height="5" rx="2.5" fill="#E9C56B"/><text x="262" y="150" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">18%</text>
 <path d="M18 160.5h243" stroke="#1f3546" stroke-dasharray="3 4"/>
 <text x="18" y="182" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-style="italic" fill="#8ea3b4">SIP happens</text>
-</g><g transform="translate(300.5 216.5)">
+</g></g><g transform="translate(300.5 216.5)"><g class="in" style="animation-delay:0.55s">
 <rect width="279" height="195" rx="10" fill="#0f1d2b" stroke="#1f3546"/>
 <rect x="18" y="18" width="30" height="30" rx="7" fill="#132433" stroke="#1f3546"/>
 <g transform="translate(24 24) scale(.75)" fill="none" stroke="#68D6D2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l14 4-2 5L3 11z M15 12l4 1v5 M6 12v6H3"/></g>
@@ -67,7 +69,7 @@
 <text x="18" y="132" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">cpu</text><rect x="52" y="125" width="170" height="5" rx="2.5" fill="#1a2d3d"/><rect class="br" style="animation-duration:2.9s" x="52" y="125" width="56" height="5" rx="2.5" fill="#68D6D2"/><text x="262" y="132" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">33%</text><text x="18" y="150" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">ram</text><rect x="52" y="143" width="170" height="5" rx="2.5" fill="#1a2d3d"/><rect class="br" style="animation-duration:4.1s" x="52" y="143" width="70" height="5" rx="2.5" fill="#E9C56B"/><text x="262" y="150" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">41%</text>
 <path d="M18 160.5h243" stroke="#1f3546" stroke-dasharray="3 4"/>
 <text x="18" y="182" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-style="italic" fill="#8ea3b4">sees everything, 360 degrees</text>
-</g><g transform="translate(600.5 216.5)">
+</g></g><g transform="translate(600.5 216.5)"><g class="in" style="animation-delay:0.65s">
 <rect width="279" height="195" rx="10" fill="#0f1d2b" stroke="#1f3546"/>
 <rect x="18" y="18" width="30" height="30" rx="7" fill="#132433" stroke="#1f3546"/>
 <g transform="translate(24 24) scale(.75)" fill="none" stroke="#68D6D2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10H7z M10 10h4v4h-4z M9 3v4 M15 3v4 M9 17v4 M15 17v4 M3 9h4 M3 15h4 M17 9h4 M17 15h4"/></g>
@@ -79,5 +81,5 @@
 <text x="18" y="132" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">cpu</text><rect x="52" y="125" width="170" height="5" rx="2.5" fill="#1a2d3d"/><rect class="br" style="animation-duration:1.9s" x="52" y="125" width="150" height="5" rx="2.5" fill="#68D6D2"/><text x="262" y="132" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">88%</text><text x="18" y="150" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">ram</text><rect x="52" y="143" width="170" height="5" rx="2.5" fill="#1a2d3d"/><rect class="br" style="animation-duration:2.7s" x="52" y="143" width="126" height="5" rx="2.5" fill="#E9C56B"/><text x="262" y="150" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">74%</text>
 <path d="M18 160.5h243" stroke="#1f3546" stroke-dasharray="3 4"/>
 <text x="18" y="182" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-style="italic" fill="#8ea3b4">the answer is always 42</text>
-</g>
+</g></g>
 </svg>
