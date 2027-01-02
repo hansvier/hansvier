@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="200" viewBox="0 0 432 200" role="img" aria-labelledby="t">
+<title id="t">batam-weather</title>
+<rect x=".5" y=".5" width="431" height="199" rx="10" fill="#0f1d2b" stroke="#1f3546"/>
+<text x="20" y="34" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" font-weight="700" fill="#E8EEF3">batam-weather</text>
+<text x="412" y="34" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">auto · daily</text>
+<path d="M20 50.5h392" stroke="#1f3546"/>
+<g transform="translate(20 70) scale(2)" fill="none" stroke="#E9C56B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 19z M9 21.5v.5 M13 21.5v.5"/></g><text x="84" y="102" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="700" fill="#E8EEF3">27°C</text><text x="190" y="88" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#E8EEF3">rain showers</text><text x="190" y="108" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#93A8B8">humidity 87% · wind 12 km/h</text><text x="20" y="180" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93A8B8">02 Jan 2027 · 14.39 WIB · open-meteo.com</text>
+</svg>
